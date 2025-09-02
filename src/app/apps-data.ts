@@ -54,13 +54,15 @@ export const apps: App[] = [
     imageUrl: "https://i.imgur.com/M5mKDJ8.png", 
     author: "AppsGU", 
     description: "View private Instagram accounts without following them, get unlimited followers, and much more.",
-    longDescription: "Instagram++ is a modified version of the Instagram app that unlocks powerful features not available in the official version. It allows you to view private profiles anonymously, download stories and reels, and enhance your overall social media experience.",
+    longDescription: "Instagram++ is a modified version of the official Instagram app that unlocks powerful features for a superior social media experience. This enhanced client allows you to view private profiles anonymously, download stories and reels directly to your device, and disable read receipts in direct messages. It gives you more control and freedom over how you use Instagram, all without needing to jailbreak your device.",
     url: "https://appsgu.com/apps/Instagram++.mobileconfig", 
     category: "Social",
-    features: ["View private accounts without following", "Download photos, videos, and stories", "Copy comments and bios with ease", "Disable read receipts in DMs"],
+    features: ["View private accounts without following", "Download photos, videos, and stories", "Copy comments and bios with ease", "Disable read receipts in DMs", "Anonymously view stories", "No in-app advertisements"],
     faq: [
         { q: "Can I get banned for using Instagram++?", a: "Using third-party modified apps is against Instagram's terms of service and can carry a risk of temporary or permanent account suspension. Use with caution." },
-        { q: "Is Instagram++ available on the App Store?", a: "No, modified apps like this are not available on official app stores. They must be sideloaded onto your device." }
+        { q: "Is Instagram++ available on the App Store?", a: "No, modified apps like this are not available on official app stores. They must be sideloaded onto your device using a service like AltStore or a similar method." },
+        { q: "Do I need to delete the original Instagram app?", a: "It is highly recommended to delete the official Instagram app before installing Instagram++ to avoid conflicts and ensure the modified version works correctly." },
+        { q: "How do I update Instagram++?", a: "Updates for modified apps must be downloaded and installed manually from the source you originally got them from. They will not update automatically through the App Store." }
     ]
   },
   { 
