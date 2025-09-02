@@ -34,7 +34,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>
         <noscript>
-          <meta http-equiv="refresh" content="0;url=https://epctrk.com/help/enable_javascript.php?lkt=1" />
+          For the best experience, please enable JavaScript.
         </noscript>
         {children}
         <Toaster />
