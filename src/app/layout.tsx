@@ -33,9 +33,6 @@ export default function RootLayout({
         <script type="text/javascript" dangerouslySetInnerHTML={{ __html: `if(!lck){top.location = 'https://epctrk.com/help/ablk.php?lkt=1'; }` }} />
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <noscript>
-          For the best experience, please enable JavaScript.
-        </noscript>
         {children}
         <Toaster />
       </body>
