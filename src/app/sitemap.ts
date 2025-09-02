@@ -3,7 +3,7 @@ import { apps } from "./apps-data";
 import { slugify } from "@/lib/utils";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://appsgu.com';
 
   const appUrls = apps.map((app) => ({
     url: `${siteUrl}/apps/${slugify(app.name)}`,
