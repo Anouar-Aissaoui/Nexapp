@@ -1,6 +1,7 @@
+'use client';
+
 import { notFound } from "next/navigation";
 import Script from "next/script";
-import type { Metadata, ResolvingMetadata } from "next";
 import { apps, type App } from "@/app/apps-data";
 import { slugify } from "@/lib/utils";
 import Image from "next/image";
@@ -15,121 +16,121 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
-export const revalidate = 60 * 60 * 24; // ISR: 24h
+// This function can be uncommented for ISR (Incremental Static Regeneration)
+// export const revalidate = 60 * 60 * 24; // ISR: 24h
 export const dynamicParams = true;
 
-// Generate static paths for top apps to ensure they are built at deploy time
-export async function generateStaticParams() {
-  // Pre-build the first 5 apps for this example
-  return apps.slice(0, 5).map((app) => ({
-    slug: slugify(app.name),
-  }));
-}
+// This can be used to pre-build top pages
+// export async function generateStaticParams() {
+//   return apps.slice(0, 5).map((app) => ({
+//     slug: slugify(app.name),
+//   }));
+// }
 
 async function getAppBySlug(slug: string): Promise<App | undefined> {
   return apps.find((app) => slugify(app.name) === slug);
 }
 
-export async function generateMetadata(
-  { params }: { params: { slug: string } },
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  const app = await getAppBySlug(params.slug);
-  if (!app) {
-    return {};
+
+// NOTE: generateMetadata is a server-only function.
+// To use it with a client component, it would need to be moved to a parent layout or page.
+// For now, we are managing metadata directly within the client component's effect.
+
+declare global {
+  interface Window {
+    call_locker?: () => void;
   }
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://appsgu.com';
-  const canonical = `/apps/${params.slug}`;
-  const title = `${app.name} | Features & Free Download | AppsGrid`;
-  const description = `Download ${app.name} for free on iOS & Android. ${app.description}. Get it now from AppsGrid and enhance your experience.`;
-
-  return {
-    title: title,
-    description: description,
-    alternates: {
-      canonical: canonical,
-    },
-    openGraph: {
-      url: `${siteUrl}${canonical}`,
-      title: title,
-      description: description,
-      images: [{
-        url: app.imageUrl,
-        width: 200,
-        height: 200,
-        alt: `${app.name} App Icon`
-      }],
-      type: "website",
-      siteName: 'AppsGrid'
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: title,
-      description: description,
-      images: [app.imageUrl],
-    },
-     robots: {
-      index: true,
-      follow: true,
-      googleBot: { 'max-image-preview': 'large', 'max-snippet': -1 }
-    }
-  };
 }
 
-export default async function AppPage({
+export default function AppPage({
   params,
 }: {
   params: { slug: string };
 }) {
-  const app = await getAppBySlug(params.slug);
+  const [app, setApp] = useState<App | undefined>();
+  const [jsonLd, setJsonLd] = useState<object[]>([]);
+
+  useEffect(() => {
+    async function loadApp() {
+      const appData = await getAppBySlug(params.slug);
+      if (appData) {
+        setApp(appData);
+
+        const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://appsgu.com';
+        const pageUrl = `${siteUrl}/apps/${slugify(appData.name)}`;
+        const title = `${appData.name} | Features & Free Download | AppsGrid`;
+        const description = `Download ${appData.name} for free on iOS & Android. ${appData.description}. Get it now from AppsGrid and enhance your experience.`;
+
+        // Dynamically update metadata
+        document.title = title;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', description);
+        
+        const softwareJsonLd = {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: appData.name,
+          description: appData.description,
+          applicationCategory: appData.category,
+          operatingSystem: "iOS, Android",
+          author: {
+            "@type": "Person",
+            name: appData.author,
+          },
+          image: appData.imageUrl,
+          url: pageUrl,
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+        };
+        
+        const faqJsonLd = appData.faq && appData.faq.length > 0 ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: appData.faq.map(item => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.a
+            }
+          }))
+        } : null;
+
+        const allLd = [softwareJsonLd];
+        if (faqJsonLd) {
+          allLd.push(faqJsonLd as any);
+        }
+        setJsonLd(allLd);
+
+      } else {
+        // If app not found, you might want to redirect or show a not found component
+      }
+    }
+    loadApp();
+  }, [params.slug]);
+
 
   if (!app) {
-    return notFound();
+    // You could show a loading skeleton here
+    return <div>Loading...</div>;
   }
-  
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://appsgu.com';
-  const pageUrl = `${siteUrl}/apps/${slugify(app.name)}`;
 
-  const softwareJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: app.name,
-    description: app.description,
-    applicationCategory: app.category,
-    operatingSystem: "iOS, Android",
-    author: {
-      "@type": "Person",
-      name: app.author,
-    },
-    image: app.imageUrl,
-    url: pageUrl,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-  };
-  
-  const faqJsonLd = app.faq && app.faq.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: app.faq.map(item => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a
+  const handleGetAppClick = () => {
+    if (window.call_locker) {
+      window.call_locker();
+    } else {
+      console.error("call_locker function not found.");
+      // Fallback behavior if the script doesn't load, e.g., redirect to app.url
+      if(app.url) {
+        window.open(app.url, '_blank');
       }
-    }))
-  } : null;
-
-  const jsonLd = [softwareJsonLd];
-  if (faqJsonLd) {
-    jsonLd.push(faqJsonLd as any);
-  }
-
+    }
+  };
 
   return (
     <>
@@ -145,11 +146,9 @@ export default async function AppPage({
               className="rounded-3xl border-2 border-secondary shadow-lg mb-4"
               data-ai-hint="app icon"
             />
-             <Button asChild className="w-full mt-4" size="lg" disabled={!app.url}>
-              <a href={app.url} target="_blank" rel="noopener noreferrer">
+             <Button className="w-full mt-4" size="lg" onClick={handleGetAppClick}>
                 <Download className="mr-2" />
                 Get App
-              </a>
             </Button>
             <div className="text-center mt-4 text-sm text-muted-foreground">
               By {app.author}
@@ -205,11 +204,13 @@ export default async function AppPage({
           </div>
         </div>
       </div>
-      <Script
-        id="ld-json"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {jsonLd.length > 0 && (
+        <Script
+          id="ld-json"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
     </>
   );
 }
