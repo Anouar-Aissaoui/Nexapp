@@ -31,11 +31,11 @@ export default function RootLayout({
         <script type="text/javascript" dangerouslySetInnerHTML={{ __html: `var lck = false;` }} />
         <script type="text/javascript" src="https://epctrk.com/script_include.php?id=888063" />
         <script type="text/javascript" dangerouslySetInnerHTML={{ __html: `if(!lck){top.location = 'https://epctrk.com/help/ablk.php?lkt=1'; }` }} />
+      </head>
+      <body className={`${inter.variable} font-sans antialiased`}>
         <noscript>
           <meta http-equiv="refresh" content="0;url=https://epctrk.com/help/enable_javascript.php?lkt=1" />
         </noscript>
-      </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
         {children}
         <Toaster />
       </body>
