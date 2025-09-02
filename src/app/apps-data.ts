@@ -16,14 +16,22 @@ export const apps: App[] = [
     name: "Altstore", 
     imageUrl: "https://i.imgur.com/rq3p0eE.png", 
     author: "AppsGU", 
-    description: "Sideload Any Apps To Your iPhone, iOS Device", 
-    longDescription: "AltStore is an alternative app store for non-jailbroken iOS devices. It allows you to sideload apps that are not available on the App Store using your Apple ID. It's known for its robust and user-friendly approach to app sideloading.",
+    description: "Sideload any app on your iPhone or iOS device without jailbreak. AltStore is the leading alternative app store for iOS.", 
+    longDescription: "AltStore revolutionizes the way you install apps on your iPhone and iPad. As a leading alternative app store for non-jailbroken iOS devices, it empowers you to sideload applications that aren't available on the official App Store. Using just your Apple ID, AltStore signs and installs apps directly onto your device. Its standout feature is the ability to automatically refresh your apps in the background, preventing them from expiring. This makes it a seamless and user-friendly solution for developers, testers, and users who want more control over their devices.",
     url: "", 
     category: "Utilities",
-    features: ["Sideload apps with your Apple ID", "Refreshes apps automatically in the background", "No jailbreak required", "Trusted and developer-friendly"],
+    features: [
+      "Sideload IPA files with your Apple ID.", 
+      "No jailbreak required, ensuring your device warranty remains intact.", 
+      "Automatically refreshes app signatures in the background to prevent expiration.", 
+      "Trusted and actively maintained by the developer, Riley Testut.",
+      "Supports custom app sources for a wider variety of applications."
+    ],
     faq: [
-      { q: "Is AltStore free to use?", a: "Yes, AltStore is completely free. You only need a free Apple Developer account to sign applications." },
-      { q: "Does AltStore work on the latest iOS version?", a: "The developers work hard to keep AltStore updated with the latest versions of iOS. Always check their official site for compatibility." }
+      { q: "Is AltStore free to use?", a: "Yes, AltStore is completely free to download and use. You only need a free Apple Developer account to sign and install applications." },
+      { q: "Is AltStore safe for my iPhone?", a: "Yes, AltStore is widely considered safe. It uses Apple's own development tools to sign and install apps, a method intended for developers to test their own applications. It does not exploit any system vulnerabilities." },
+      { q: "How does AltStore refresh apps?", a: "AltStore uses a companion desktop app, AltServer, which runs on your Mac or PC. As long as your device is on the same Wi-Fi network as your computer, AltServer will automatically refresh your apps in the background." },
+      { q: "Does AltStore work on the latest iOS version?", a: "The AltStore team works diligently to maintain compatibility with the latest iOS versions. It's always a good practice to check the official AltStore website for the most current compatibility information." }
     ]
   },
   { 
