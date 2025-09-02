@@ -1,3 +1,4 @@
+
 export interface App {
   name: string;
   imageUrl: string;
@@ -44,34 +45,57 @@ export const apps: App[] = [
     name: "Instagram++", 
     imageUrl: "https://i.imgur.com/M5mKDJ8.png", 
     author: "AppsGU", 
-    description: "View private Instagram accounts without following them, get unlimited followers, and much more", 
+    description: "View private Instagram accounts without following them, get unlimited followers, and much more.",
+    longDescription: "Instagram++ is a modified version of the Instagram app that unlocks powerful features not available in the official version. It allows you to view private profiles anonymously, download stories and reels, and enhance your overall social media experience.",
     url: "https://appsgu.com/apps/Instagram++.mobileconfig", 
-    category: "Social" 
+    category: "Social",
+    features: ["View private accounts without following", "Download photos, videos, and stories", "Copy comments and bios with ease", "Disable read receipts in DMs"],
+    faq: [
+        { q: "Can I get banned for using Instagram++?", a: "Using third-party modified apps is against Instagram's terms of service and can carry a risk of temporary or permanent account suspension. Use with caution." },
+        { q: "Is Instagram++ available on the App Store?", a: "No, modified apps like this are not available on official app stores. They must be sideloaded onto your device." }
+    ]
   },
   { 
     name: "Discord Nitro", 
     imageUrl: "https://i.imgur.com/tvz8mmU.png", 
     author: "AppsGU", 
-    description: "Get Free Discord Nitro", 
+    description: "Get Free Discord Nitro",
+    longDescription: "Unlock all the premium benefits of Discord Nitro without the subscription fee. This tool enables perks like custom emojis everywhere, higher quality streaming, larger file uploads, and unique profile customizations for free.",
     url: "https://appsgu.com/apps/DiscordNitro.mobileconfig", 
-    category: "Social" 
+    category: "Social",
+    features: ["Use custom emojis from any server", "Stream in HD quality", "Boost your favorite servers", "Upload larger files and images"],
+     faq: [
+        { q: "Is this a lifetime subscription?", a: "This tool provides access to Nitro features but is not an official subscription. It may require updates to continue working." },
+        { q: "Is this safe for my Discord account?", a: "Using unofficial tools to get premium features is against Discord's terms of service and may pose a risk to your account. Proceed at your own discretion." }
+    ]
   },
   { 
     name: "Cash App++", 
     imageUrl: "https://i.imgur.com/TvTJo5P.png", 
     author: "AppsGU", 
-    description: "Get up to $1000 per day using the modded Cash App++ app.", 
+    description: "Get up to $1000 per day using the modded Cash App++ app.",
+    longDescription: "Cash App++ is a modified version designed to provide users with bonus funds. It offers a unique opportunity to add extra money to your balance, which can be used like any other funds in your Cash App account.",
     url: "https://appsgu.com/apps/CashApp++.mobileconfig", 
-    category: "Finance" 
+    category: "Finance",
+    features: ["Receive daily bonus funds", "Easy-to-use interface", "Works with existing Cash App accounts", "No complex procedures required"],
+    faq: [
+        { q: "Is this legal?", a: "The use of modified financial apps exists in a legal gray area and is against the terms of service of the original app. There are inherent risks involved." },
+        { q: "How much can I actually receive?", a: "The amounts can vary and are not guaranteed. The app description suggests up to $1000, but this is a best-case scenario." }
+    ]
   },
   { 
     name: "Pokemon Go Spoofer", 
     imageUrl: "https://i.imgur.com/2X6jMHU.png", 
     author: "Plugin Installer", 
-    description: "Spoofer, Teleport, Auto-Walk, Joystick, Auto Catch and more!", 
+    description: "Spoofer, Teleport, Auto-Walk, Joystick, Auto Catch and more!",
+    longDescription: "The Pokemon Go Spoofer gives you the freedom to explore the world and catch Pokémon from the comfort of your home. With features like GPS teleportation, joystick movement, and auto-catching, you can play the game without any physical limitations.",
     url: "https://appsgu.com/apps/PokemonGo.mobileconfig", 
     category: "Games",
-    features: ["GPS Spoofer: Change your location to anywhere in the world.", "Joystick Control: Walk around the map using an on-screen joystick.", "Auto-Walk: Set a route and have your character walk automatically.", "Auto Catch: Automatically catch Pokémon as you encounter them."]
+    features: ["GPS Spoofer: Change your location to anywhere in the world.", "Joystick Control: Walk around the map using an on-screen joystick.", "Auto-Walk: Set a route and have your character walk automatically.", "Auto Catch: Automatically catch Pokémon as you encounter them."],
+    faq: [
+        { q: "Will I get banned for using a spoofer?", a: "Spoofing is against Niantic's terms of service. While many users use it without issue, there is always a risk of receiving a warning or ban on your account." },
+        { q: "Does this require a jailbroken or rooted device?", a: "No, this version is designed to be installed on standard, non-modified devices." }
+    ]
   },
   { name: "DreameShort Coins", imageUrl: "https://i.imgur.com/qKcgXd2.png", author: "Plugin Installer", description: "Unlimited Coins & Bonuses", url: "", category: "Entertainment" },
   { name: "COD Mobile MOD Menu", imageUrl: "https://i.imgur.com/HJXUIFC.png", author: "MOD Installer", description: "Aimbot, SuperJump, Wallhack & MORE", url: "", category: "Games" },
