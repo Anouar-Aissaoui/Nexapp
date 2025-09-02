@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
       'https://6000-firebase-studio-1756823574686.cluster-64pjnskmlbaxowh5lzq6i7v4ra.cloudworkstations.dev',
     ],
   },
+  trailingSlash: false,
 };
 
 export default nextConfig;
